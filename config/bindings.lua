@@ -42,6 +42,12 @@ local keys = {
       }),
    },
 
+   -- accessibility --
+   { key = '+',          mods = mod.SUPER, action = act.IncreaseFontSize },
+   { key = '=',          mods = mod.SUPER, action = act.IncreaseFontSize },
+   { key = '-',          mods = mod.SUPER, action = act.DecreaseFontSize },
+   { key = '0',          mods = mod.SUPER, action = act.ResetFontSize },
+
    -- cursor movement --
    { key = 'LeftArrow',  mods = mod.SUPER, action = act.SendString '\u{1b}OH' },
    { key = 'RightArrow', mods = mod.SUPER, action = act.SendString '\u{1b}OF' },
@@ -69,12 +75,15 @@ local keys = {
    { key = "UpArrow",    mods = "ALT",     action = act.ActivatePaneDirection("Up") },
    { key = "RightArrow", mods = "ALT",     action = act.ActivatePaneDirection("Right") },
 
+   -- new tab --
+   { key  = 't', mods = mod.SUPER, action = act.SpawnTab('CurrentPaneDomain') },
+
    {
       key = 'm',
       mods = 'CTRL|SHIFT',
       action = wezterm.action.Hide,
    },
-   { key = 'UpArrow', mods = 'SHIFT', action = wezterm.action.ToggleFullScreen },
+   { key = 'UpArrow',    mods = 'SHIFT',   action = wezterm.action.ToggleFullScreen },
    {
       key = 'RightArrow',
       mods = 'SHIFT',
@@ -90,6 +99,11 @@ local keys = {
       mods = mod.SUPER,
       action = wezterm.action.CloseCurrentPane { confirm = true },
    },
+   { key = 'Enter',      mods = mod.SUPER, action = wezterm.action.ToggleFullScreen },
+   { key = 'LeftArrow',  mods = mod.SUPER, action = wezterm.action.ActivateTabRelative(-1) },
+   { key = 'RightArrow', mods = mod.SUPER, action = wezterm.action.ActivateTabRelative(1) },
+   { key = 'UpArrow', mods = mod.SUPER, action = wezterm.action.SpawnTab 'CurrentPaneDomain'},
+   { key = 'DownArrow', mods = mod.SUPER, action = wezterm.action.CloseCurrentTab { confirm = false } },
 }
 
 -- stylua: ignore

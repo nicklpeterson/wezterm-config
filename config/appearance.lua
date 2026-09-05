@@ -39,10 +39,11 @@ return {
     -- Initial Size
     initial_cols = 120,
     initial_rows = 120,
+    adjust_window_size_when_changing_font_size = false,
 
     -- Font
     font_dirs = { wezterm.home_dir .. '/.config/wezterm/fonts' },
-    font_size = 14,
+    font_size = 16,
 
     font = wezterm.font({
         family = font_family,

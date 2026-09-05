@@ -1,8 +1,12 @@
 local Config = require('config')
+local Tab_Bar_Plugin = require('plugins.bar')
 
--- require('events.tab-title').setup({ hide_active_tab_unseen = false, unseen_icon = 'numbered_box' })
+local config = Config:init()
+    :append(require('config.appearance'))
+    :append(require('config.bindings'))
+    :append(require('config.launch')).options
 
-return Config:init()
-   :append(require('config.appearance'))
-   :append(require('config.bindings'))
-   :append(require('config.launch')).options
+-- plugins
+Tab_Bar_Plugin:init(config)
+
+return config
